@@ -8,6 +8,11 @@ CronoX is a polished MVP for AI-driven dynamic valuation and tokenization of pro
 
 The app uses Next.js, TypeScript, Tailwind CSS, Prisma, Socket.io, Framer Motion, Recharts, and a server-side biometric simulation engine to keep both portals synchronized.
 
+## UI/UX Highlights
+
+- **Cinematic Vertical Scrolling**: Landing page and provider dashboards feature full-viewport snap scrolling for a premium presentation format.
+- **3D Reactive Glass Panels**: UI components tilt and shift along the Z-axis in response to cursor movement.
+- **Ambient Mouse Tracking**: A soft radial glow follows the user's cursor across the entire application interface.
 ## Blockchain-Ready Layer
 
 CronoX now includes a blockchain-ready projection for every time token:
