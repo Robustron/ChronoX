@@ -1,0 +1,304 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SEEKER
+  PROVIDER
+}
+
+enum FocusLabel {
+  LOW_FOCUS
+  STABLE
+  HIGH_FOCUS
+  PEAK_FLOW
+}
+
+enum TokenStatus {
+  ACTIVE
+  BOOKED
+  COMPLETED
+  EXPIRED
+}
+
+enum TokenStandard {
+  ERC1155
+}
+
+enum TokenChainStatus {
+  PREPARED
+  RESERVED
+  MINTED
+  CONSUMED
+  VOIDED
+}
+
+enum TokenLedgerEventType {
+  PREPARED
+  RESERVED
+  MINTED
+  CONSUMED
+  VOIDED
+}
+
+enum BookingStatus {
+  PENDING
+  ACCEPTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentGateway {
+  RAZORPAY_SIMULATED
+}
+
+enum PaymentStatus {
+  ORDER_CREATED
+  HELD_IN_ESCROW
+  RELEASED_TO_PROVIDER
+  REFUNDED
+  FAILED
+}
+
+enum EscrowEventType {
+  ORDER_CREATED
+  FUNDS_CAPTURED
+  HELD_IN_ESCROW
+  PAYOUT_RELEASED
+  PLATFORM_FEE_CAPTURED
+  REFUND_ISSUED
+}
+
+model Provider {
+  id                String             @id
+  name              String
+  title             String
+  category          String
+  expertiseTags     String
+  bio               String
+  availabilitySummary String
+  profileImage      String
+  baseRateCents     Int
+  currentRateCents  Int
+  previousRateCents Int
+  rating            Float              @default(0)
+  totalSessions     Int                @default(0)
+  demandIndex       Float              @default(1)
+  reputationFactor  Float              @default(1)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  biometrics        ProviderBiometric?
+  tokens            TimeToken[]
+  bookings          Booking[]
+  reviews           Review[]
+  savedBy           SavedProvider[]
+  rateHistory       RateSnapshot[]
+  account           UserAccount?
+}
+
+model ProviderBiometric {
+  id                   String     @id @default(cuid())
+  providerId           String     @unique
+  baselineSleepScore   Int        @default(0)
+  baselineHeartRate    Int        @default(0)
+  baselineHeartRateVariability Int @default(0)
+  baselineExerciseScore Int       @default(0)
+  baselineScreenTimeHours Float   @default(0)
+  baselineSleepHours   Float      @default(0)
+  sleepScore           Int
+  heartRate            Int
+  heartRateVariability Int
+  exerciseScore        Int
+  screenTimeHours      Float
+  sleepHours           Float
+  fatigueTrend         Float      @default(0)
+  recoveryTrend        Float      @default(0)
+  strainTrend          Float      @default(0)
+  focusScore           Int
+  focusLabel           FocusLabel
+  updatedAt            DateTime   @updatedAt
+  provider             Provider   @relation(fields: [providerId], references: [id], onDelete: Cascade)
+}
+
+model Seeker {
+  id             String          @id
+  name           String
+  email          String          @unique
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  bookings       Booking[]
+  reviews        Review[]
+  savedProviders SavedProvider[]
+  account        UserAccount?
+}
+
+model UserAccount {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole
+  isDemo       Boolean   @default(false)
+  seekerId     String?   @unique
+  providerId   String?   @unique
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  seeker       Seeker?   @relation(fields: [seekerId], references: [id], onDelete: SetNull)
+  provider     Provider? @relation(fields: [providerId], references: [id], onDelete: SetNull)
+
+  @@index([role, email])
+}
+
+model SavedProvider {
+  seekerId   String
+  providerId String
+  seeker     Seeker   @relation(fields: [seekerId], references: [id], onDelete: Cascade)
+  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@id([seekerId, providerId])
+}
+
+model TimeToken {
+  id                String      @id
+  providerId        String
+  bookingId         String?
+  slotStart         DateTime
+  slotEnd           DateTime
+  durationMinutes   Int         @default(15)
+  focusScoreSnapshot Int
+  currentRateCents  Int
+  status            TokenStatus @default(ACTIVE)
+  tokenStandard     TokenStandard @default(ERC1155)
+  chainStatus       TokenChainStatus @default(PREPARED)
+  chainId           Int?
+  contractAddress   String?
+  onchainTokenId    String?
+  metadataUri       String?
+  reservationHash   String?
+  reservedAt        DateTime?
+  mintedAt          DateTime?
+  consumedAt        DateTime?
+  voidedAt          DateTime?
+  metadataJson      String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  provider          Provider    @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  booking           Booking?    @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  ledgerEvents      TokenLedgerEvent[]
+
+  @@unique([providerId, slotStart])
+  @@index([providerId, status])
+  @@index([chainStatus, slotStart])
+}
+
+model TokenLedgerEvent {
+  id            String               @id
+  tokenId       String
+  bookingId     String?
+  eventType     TokenLedgerEventType
+  chainStatus   TokenChainStatus
+  txHash        String?
+  payloadJson   String?
+  createdAt     DateTime             @default(now())
+  token         TimeToken            @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+
+  @@index([tokenId, createdAt])
+  @@index([bookingId, createdAt])
+}
+
+model Booking {
+  id                     String        @id
+  seekerId               String
+  providerId             String
+  serviceCategory        String
+  slotStart              DateTime
+  slotEnd                DateTime
+  slotCount              Int
+  durationMinutes        Int
+  requestedRateCents     Int
+  finalChargedAmountCents Int?
+  status                 BookingStatus @default(PENDING)
+  requestedAt            DateTime      @default(now())
+  acceptedAt             DateTime?
+  completedAt            DateTime?
+  completionAcknowledgedAt DateTime?
+  seeker                 Seeker        @relation(fields: [seekerId], references: [id], onDelete: Cascade)
+  provider               Provider      @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  tokens                 TimeToken[]
+  review                 Review?
+  payment                BookingPayment?
+
+  @@index([seekerId, status])
+  @@index([providerId, status])
+}
+
+model BookingPayment {
+  id                    String          @id
+  bookingId             String          @unique
+  gateway               PaymentGateway  @default(RAZORPAY_SIMULATED)
+  currencyCode          String          @default("INR")
+  gatewayOrderId        String          @unique
+  gatewayPaymentId      String?
+  subtotalAmountCents   Int
+  platformFeeBps        Int             @default(250)
+  platformFeeAmountCents Int
+  providerPayoutCents   Int
+  escrowHeldAmountCents Int
+  status                PaymentStatus   @default(ORDER_CREATED)
+  heldAt                DateTime?
+  releasedAt            DateTime?
+  refundedAt            DateTime?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  booking               Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  escrowEvents          EscrowEvent[]
+
+  @@index([status, createdAt])
+}
+
+model EscrowEvent {
+  id             String          @id
+  paymentId      String
+  bookingId      String
+  eventType      EscrowEventType
+  amountCents    Int
+  note           String?
+  createdAt      DateTime        @default(now())
+  payment        BookingPayment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId, createdAt])
+  @@index([bookingId, createdAt])
+}
+
+model Review {
+  id        String   @id
+  bookingId String   @unique
+  seekerId  String
+  providerId String
+  rating    Int
+  text      String
+  createdAt DateTime @default(now())
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  seeker    Seeker   @relation(fields: [seekerId], references: [id], onDelete: Cascade)
+  provider  Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([providerId, createdAt])
+}
+
+model RateSnapshot {
+  id               String   @id
+  providerId       String
+  dynamicRateCents Int
+  previousRateCents Int
+  focusScore       Int
+  createdAt        DateTime @default(now())
+  provider         Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([providerId, createdAt])
+}

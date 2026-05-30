@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CronoX
 
-## Getting Started
+CronoX is a polished MVP for AI-driven dynamic valuation and tokenization of professional time across three connected surfaces:
 
-First, run the development server:
+- Marketing website
+- Service seeker portal
+- Service provider portal
+
+The app uses Next.js, TypeScript, Tailwind CSS, Prisma, Socket.io, Framer Motion, Recharts, and a server-side biometric simulation engine to keep both portals synchronized.
+
+## Blockchain-Ready Layer
+
+CronoX now includes a blockchain-ready projection for every time token:
+
+- ERC-1155 contract scaffold at `contracts/CronoxTimeToken1155.sol`
+- Deterministic on-chain token IDs and metadata URIs
+- Token chain states: `PREPARED`, `RESERVED`, `CONSUMED`, `VOIDED`
+- Metadata and SVG image endpoints for each token
+- Relayer preparation endpoint for mint, reserve, and consume payloads
+
+Useful endpoints:
+
+- `/api/blockchain/config`
+- `/api/blockchain/tokens/:tokenId/prepare`
+- `/api/tokens/:tokenId/metadata`
+- `/api/tokens/:tokenId/image`
+
+## Quick Start
+
+1. Copy `.env.example` to `.env`
+2. Install dependencies
+3. Push the schema
+4. Seed the demo data
+5. Start the app
 
 ```bash
+npm install
+npm run db:generate
+npm run db:push
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/auth](http://localhost:3000/auth).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If you want the blockchain-ready metadata URIs to resolve correctly outside local development, set `NEXT_PUBLIC_APP_URL` to the deployed app URL.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Accounts
 
-## Learn More
+CronoX now supports:
 
-To learn more about Next.js, take a look at the following resources:
+- Real account signup for seekers
+- Real account signup for providers
+- Password-based sign in
+- Seeded demo access for walkthroughs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Demo credentials:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Seeker email: `david@foundry.capital`
+- Provider emails: `amelia@chronox.demo`, `victor@chronox.demo`, `priya@chronox.demo`, `elias@chronox.demo`, `lina@chronox.demo`
+- Shared demo password: `ChronoxDemo!23`
 
-## Deploy on Vercel
+## Demo Mode
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+CronoX defaults to a fast demo refresh cadence:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `CRONOX_SIM_INTERVAL_SECONDS=60` updates biometrics, focus score, and future token pricing every 60 seconds
+- `CRONOX_SIM_INTERVAL_SECONDS=30` is useful for a faster investor demo
+- `CRONOX_SIM_INTERVAL_SECONDS=900` mirrors a 15-minute production cadence
+
+## PostgreSQL Deployment Path
+
+Local development uses SQLite by default for fast setup. A Postgres-ready Prisma schema is included at `prisma/schema.postgres.prisma`.
+
+Use these commands when you want to target Postgres instead:
+
+```bash
+npm run db:generate:postgres
+npm run db:push:postgres
+npm run db:seed
+npm run build:postgres
+```
+
+For Postgres mode, set `DATABASE_URL` to a PostgreSQL connection string before running those commands.
+
+## Docker
+
+Build the default SQLite image:
+
+```bash
+docker build -t chronox .
+```
+
+Build a Postgres-targeted image:
+
+```bash
+docker build --build-arg BUILD_TARGET=postgres -t chronox .
+```
+
+Run:
+
+```bash
+docker run --env-file .env -p 3000:3000 chronox
+```
+
+## Documentation
+
+- [Architecture](./docs/architecture.md)
