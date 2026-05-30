@@ -44,9 +44,9 @@ export default function Home() {
 
   const handleScroll = () => {
     if (containerRef.current) {
-      const scrollLeft = containerRef.current.scrollLeft;
-      const width = containerRef.current.clientWidth;
-      const slideIndex = Math.round(scrollLeft / width);
+      const scrollTop = containerRef.current.scrollTop;
+      const height = containerRef.current.clientHeight;
+      const slideIndex = Math.round(scrollTop / height);
       setCurrentSlide(slideIndex);
     }
   };
@@ -54,7 +54,7 @@ export default function Home() {
   const scrollToSlide = (index: number) => {
     if (containerRef.current) {
       containerRef.current.scrollTo({
-        left: index * containerRef.current.clientWidth,
+        top: index * containerRef.current.clientHeight,
         behavior: 'smooth'
       });
     }
@@ -68,15 +68,15 @@ export default function Home() {
 
       <div 
         ref={containerRef}
-        className="slider-container h-full w-full pt-20"
+        className="h-full w-full overflow-y-scroll snap-y snap-mandatory scroll-smooth hidden-scrollbar"
         onScroll={handleScroll}
       >
         {/* Slide 1: Hero */}
-        <section className="slide-item hero-grid">
-          <div className="container-shell grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center w-full max-w-7xl">
+        <section className="snap-start min-h-screen w-full flex items-center justify-center pt-20 pb-12 px-4 hero-grid relative">
+          <div className="container-shell grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center w-full max-w-7xl relative z-10">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="space-y-8"
             >
@@ -106,8 +106,8 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
-              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
+              initial={{ opacity: 0, scale: 0.9, rotateX: 15 }}
+              whileInView={{ opacity: 1, scale: 1, rotateX: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
               className="animate-float"
             >
@@ -159,7 +159,7 @@ export default function Home() {
         </section>
 
         {/* Slide 2: Portal Selection */}
-        <section className="slide-item">
+        <section className="snap-start min-h-screen w-full flex items-center justify-center py-20 px-4">
           <div className="container-shell w-full max-w-7xl space-y-12">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -174,7 +174,7 @@ export default function Home() {
             </motion.div>
             
             <div className="grid gap-8 lg:grid-cols-2">
-              <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
                 <Panel className="p-10 h-full flex flex-col justify-between">
                   <div className="space-y-5">
                     <Badge variant="success" className="w-fit shadow-[0_0_15px_rgba(103,232,181,0.3)]">
@@ -196,7 +196,7 @@ export default function Home() {
                 </Panel>
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.4 }}>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}>
                 <Panel className="p-10 h-full flex flex-col justify-between">
                   <div className="space-y-5">
                     <Badge variant="accent" className="w-fit shadow-[0_0_15px_rgba(122,140,255,0.3)]">
@@ -222,7 +222,7 @@ export default function Home() {
         </section>
 
         {/* Slide 3: How it Works */}
-        <section className="slide-item">
+        <section className="snap-start min-h-screen w-full flex items-center justify-center py-20 px-4">
           <div className="container-shell w-full max-w-7xl space-y-12">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <SectionTitle
@@ -256,7 +256,7 @@ export default function Home() {
         </section>
 
         {/* Slide 4: Lifecycle */}
-        <section className="slide-item">
+        <section className="snap-start min-h-screen w-full flex items-center justify-center py-20 px-4">
           <div className="container-shell w-full max-w-7xl grid gap-8 lg:grid-cols-[1.05fr_0.95fr] items-center">
             <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }}>
               <Panel className="p-10">
@@ -281,7 +281,7 @@ export default function Home() {
               </Panel>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+            <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
               <Panel className="p-10">
                 <SectionTitle
                   eyebrow="Why Better"
@@ -309,7 +309,7 @@ export default function Home() {
         </section>
 
         {/* Slide 5: CTA */}
-        <section className="slide-item">
+        <section className="snap-start min-h-screen w-full flex items-center justify-center py-20 px-4">
           <div className="container-shell w-full max-w-5xl">
             <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }}>
               <Panel className="overflow-hidden p-0">
@@ -345,35 +345,19 @@ export default function Home() {
       </div>
 
       {/* Slide Navigation Controls */}
-      <div className="absolute bottom-8 left-0 right-0 z-50 flex justify-center items-center gap-6">
-        <button 
-          onClick={() => scrollToSlide(Math.max(0, currentSlide - 1))}
-          disabled={currentSlide === 0}
-          className="p-3 rounded-full bg-[rgba(255,255,255,0.1)] backdrop-blur-md text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[rgba(255,255,255,0.2)] transition-colors"
-        >
-          <ChevronLeft className="w-6 h-6" />
-        </button>
-        
-        <div className="flex gap-3">
+      <div className="fixed right-8 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-4">
+        <div className="flex flex-col gap-3">
           {Array.from({ length: totalSlides }).map((_, i) => (
             <button
               key={i}
               onClick={() => scrollToSlide(i)}
               className={cn(
-                "h-2 rounded-full transition-all duration-300",
-                currentSlide === i ? "w-8 bg-[var(--accent-cyan)] shadow-[0_0_10px_rgba(123,228,255,0.5)]" : "w-2 bg-white/30 hover:bg-white/60"
+                "w-2.5 rounded-full transition-all duration-300 shadow-md",
+                currentSlide === i ? "h-10 bg-[var(--accent-cyan)] shadow-[0_0_12px_rgba(123,228,255,0.7)]" : "h-2.5 bg-white/40 hover:bg-white/80 hover:scale-110"
               )}
             />
           ))}
         </div>
-
-        <button 
-          onClick={() => scrollToSlide(Math.min(totalSlides - 1, currentSlide + 1))}
-          disabled={currentSlide === totalSlides - 1}
-          className="p-3 rounded-full bg-[rgba(255,255,255,0.1)] backdrop-blur-md text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[rgba(255,255,255,0.2)] transition-colors"
-        >
-          <ChevronRight className="w-6 h-6" />
-        </button>
       </div>
     </div>
   );
