@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { ArrowRight, BrainCircuit, Clock3, Gauge, ShieldCheck, ChevronRight, ChevronLeft } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, BrainCircuit, Clock3, Gauge, ShieldCheck } from "lucide-react";
 import { NavHeader } from "@/components/shared/nav-header";
 import { SectionTitle } from "@/components/shared/section-title";
 import { buttonVariants } from "@/components/ui/button";
@@ -38,46 +37,21 @@ const journeySteps = [
 ];
 
 export default function Home() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const totalSlides = 5;
-
-  const handleScroll = () => {
-    if (containerRef.current) {
-      const scrollTop = containerRef.current.scrollTop;
-      const height = containerRef.current.clientHeight;
-      const slideIndex = Math.round(scrollTop / height);
-      setCurrentSlide(slideIndex);
-    }
-  };
-
-  const scrollToSlide = (index: number) => {
-    if (containerRef.current) {
-      containerRef.current.scrollTo({
-        top: index * containerRef.current.clientHeight,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[var(--background)]">
+    <div className="min-h-screen w-full bg-[var(--background)] overflow-x-hidden">
       <div className="absolute top-0 z-50 w-full">
         <NavHeader />
       </div>
 
-      <div 
-        ref={containerRef}
-        className="h-full w-full overflow-y-scroll snap-y snap-mandatory scroll-smooth hidden-scrollbar"
-        onScroll={handleScroll}
-      >
-        {/* Slide 1: Hero */}
-        <section className="snap-start min-h-screen w-full flex items-center justify-center pt-20 pb-12 px-4 hero-grid relative">
+      <div className="w-full flex flex-col pt-20">
+        {/* Section 1: Hero */}
+        <section className="min-h-[90vh] w-full flex items-center justify-center py-12 px-4 hero-grid relative">
           <div className="container-shell grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center w-full max-w-7xl relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
+              viewport={{ once: true }}
               className="space-y-8"
             >
               <Badge variant="accent" className="w-fit">
@@ -109,6 +83,7 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.9, rotateX: 15 }}
               whileInView={{ opacity: 1, scale: 1, rotateX: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+              viewport={{ once: true }}
               className="animate-float"
             >
               <Panel className="overflow-hidden p-0">
@@ -158,13 +133,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Slide 2: Portal Selection */}
-        <section className="snap-start min-h-screen w-full flex items-center justify-center py-20 px-4">
+        {/* Section 2: Portal Selection */}
+        <section className="w-full flex items-center justify-center py-32 px-4">
           <div className="container-shell w-full max-w-7xl space-y-12">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
+              viewport={{ once: true, margin: "-100px" }}
             >
               <SectionTitle
                 eyebrow="Portal Selection"
@@ -174,7 +150,7 @@ export default function Home() {
             </motion.div>
             
             <div className="grid gap-8 lg:grid-cols-2">
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} viewport={{ once: true, margin: "-100px" }}>
                 <Panel className="p-10 h-full flex flex-col justify-between">
                   <div className="space-y-5">
                     <Badge variant="success" className="w-fit shadow-[0_0_15px_rgba(103,232,181,0.3)]">
@@ -196,7 +172,7 @@ export default function Home() {
                 </Panel>
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}>
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} viewport={{ once: true, margin: "-100px" }}>
                 <Panel className="p-10 h-full flex flex-col justify-between">
                   <div className="space-y-5">
                     <Badge variant="accent" className="w-fit shadow-[0_0_15px_rgba(122,140,255,0.3)]">
@@ -221,10 +197,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Slide 3: How it Works */}
-        <section className="snap-start min-h-screen w-full flex items-center justify-center py-20 px-4">
+        {/* Section 3: How it Works */}
+        <section className="w-full flex items-center justify-center py-32 px-4">
           <div className="container-shell w-full max-w-7xl space-y-12">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true, margin: "-100px" }}>
               <SectionTitle
                 eyebrow="How CronoX Works"
                 title="A valuation loop designed for mental-performance services."
@@ -236,7 +212,7 @@ export default function Home() {
               {platformStories.map((story, i) => {
                 const Icon = story.icon;
                 return (
-                  <motion.div key={story.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: i * 0.15 }}>
+                  <motion.div key={story.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: i * 0.15 }} viewport={{ once: true, margin: "-100px" }}>
                     <Panel className="p-8 h-full">
                       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[rgba(122,140,255,0.12)] text-[var(--accent-cyan)] shadow-[0_0_20px_rgba(123,228,255,0.2)]">
                         <Icon className="h-6 w-6" />
@@ -255,10 +231,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Slide 4: Lifecycle */}
-        <section className="snap-start min-h-screen w-full flex items-center justify-center py-20 px-4">
+        {/* Section 4: Lifecycle */}
+        <section className="w-full flex items-center justify-center py-32 px-4">
           <div className="container-shell w-full max-w-7xl grid gap-8 lg:grid-cols-[1.05fr_0.95fr] items-center">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }}>
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }} viewport={{ once: true, margin: "-100px" }}>
               <Panel className="p-10">
                 <SectionTitle
                   eyebrow="Lifecycle"
@@ -281,7 +257,7 @@ export default function Home() {
               </Panel>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+            <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} viewport={{ once: true, margin: "-100px" }}>
               <Panel className="p-10">
                 <SectionTitle
                   eyebrow="Why Better"
@@ -308,10 +284,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Slide 5: CTA */}
-        <section className="snap-start min-h-screen w-full flex items-center justify-center py-20 px-4">
+        {/* Section 5: CTA */}
+        <section className="w-full flex items-center justify-center py-32 px-4 mb-20">
           <div className="container-shell w-full max-w-5xl">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }}>
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} viewport={{ once: true, margin: "-100px" }}>
               <Panel className="overflow-hidden p-0">
                 <div className="grid gap-10 p-12 lg:grid-cols-[1fr_auto] lg:items-center">
                   <div className="space-y-6">
@@ -342,22 +318,6 @@ export default function Home() {
             </motion.div>
           </div>
         </section>
-      </div>
-
-      {/* Slide Navigation Controls */}
-      <div className="fixed right-8 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-4">
-        <div className="flex flex-col gap-3">
-          {Array.from({ length: totalSlides }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => scrollToSlide(i)}
-              className={cn(
-                "w-2.5 rounded-full transition-all duration-300 shadow-md",
-                currentSlide === i ? "h-10 bg-[var(--accent-cyan)] shadow-[0_0_12px_rgba(123,228,255,0.7)]" : "h-2.5 bg-white/40 hover:bg-white/80 hover:scale-110"
-              )}
-            />
-          ))}
-        </div>
       </div>
     </div>
   );

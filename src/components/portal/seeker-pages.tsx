@@ -632,7 +632,7 @@ function ProviderDetailContent({
   }
 
   return (
-    <div className="vertical-slider-container">
+    <div className="space-y-12 pb-20">
       {provider ? (
         <>
           <motion.div
@@ -640,7 +640,7 @@ function ProviderDetailContent({
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ margin: "-10%" }}
-            className="vertical-slide-item"
+            className="w-full"
           >
             <Panel className="rounded-[34px] p-8 max-w-5xl mx-auto w-full">
               <div className="flex flex-wrap items-start justify-between gap-6">
@@ -704,7 +704,7 @@ function ProviderDetailContent({
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ margin: "-10%" }}
-            className="vertical-slide-item"
+            className="w-full"
           >
             <Panel className="rounded-[34px] p-8 max-w-5xl mx-auto w-full">
               <SectionTitle
@@ -798,7 +798,7 @@ function ProviderDetailContent({
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ margin: "-10%" }}
-            className="vertical-slide-item"
+            className="w-full"
           >
             <Panel className="rounded-[34px] p-8 max-w-5xl mx-auto w-full">
               <SectionTitle
@@ -817,7 +817,7 @@ function ProviderDetailContent({
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
             viewport={{ margin: "-10%" }}
-            className="vertical-slide-item"
+            className="w-full"
           >
             <Panel className="rounded-[34px] p-8 max-w-5xl mx-auto w-full">
               <SectionTitle
