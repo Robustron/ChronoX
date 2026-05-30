@@ -138,6 +138,44 @@ textarea {
   position: relative;
 }
 
+.vertical-slider-container {
+  height: calc(100vh - 4rem);
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.vertical-slider-container::-webkit-scrollbar {
+  display: none;
+}
+
+.vertical-slide-item {
+  scroll-snap-align: start;
+  min-height: calc(100vh - 4rem);
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.hidden-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hidden-scrollbar {
+  scrollbar-width: none;
+}
+
+.ambient-tracking-bg {
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh),
+    rgba(122, 140, 255, 0.08),
+    transparent 40%
+  );
+}
+
 .hero-grid::before {
   content: "";
   position: absolute;

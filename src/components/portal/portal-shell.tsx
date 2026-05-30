@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, LineChart, Clock3, Inbox, History, Sparkles } from "lucide-react";
@@ -50,6 +50,15 @@ export function PortalShell({
   const [isSigningOut, setIsSigningOut] = useState(false);
   const blockchain = getPublicBlockchainConfig();
 
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
+      document.documentElement.style.setProperty("--mouse-y", `${e.clientY}px`);
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
   async function signOut() {
     setIsSigningOut(true);
     try {
@@ -64,9 +73,9 @@ export function PortalShell({
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen ambient-tracking-bg">
       <div className="container-shell grid gap-8 py-8 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="glass-surface rounded-[32px] border border-white/10 p-6">
+        <aside className="glass-panel rounded-[32px] p-6 h-[calc(100vh-4rem)] sticky top-8 overflow-y-auto hidden-scrollbar">
           <div className="space-y-8">
             <div className="space-y-5">
               <Logo href="/" />

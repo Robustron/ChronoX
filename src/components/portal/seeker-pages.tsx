@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useDeferredValue, useMemo, useState, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Bookmark, Star } from "lucide-react";
+import { motion } from "framer-motion";
 import type {
   BookingModel,
   DemoContext,
@@ -631,11 +632,17 @@ function ProviderDetailContent({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="vertical-slider-container">
       {provider ? (
         <>
-          <div className="grid gap-6 lg:grid-cols-[1fr_0.88fr]">
-            <Panel className="rounded-[34px] p-8">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ margin: "-10%" }}
+            className="vertical-slide-item"
+          >
+            <Panel className="rounded-[34px] p-8 max-w-5xl mx-auto w-full">
               <div className="flex flex-wrap items-start justify-between gap-6">
                 <div className="flex items-center gap-4">
                   <AvatarOrb initials={provider.profileImage} className="h-16 w-16 text-base" />
@@ -690,21 +697,16 @@ function ProviderDetailContent({
                 />
               </div>
             </Panel>
+          </motion.div>
 
-            <Panel className="rounded-[34px] p-8">
-              <SectionTitle
-                eyebrow="Rate History"
-                title="How today's premium moved."
-                description={`Current focus is reading ${liveBiometrics.focusScore} with a ${liveBiometrics.focusLabel.toLowerCase()} posture between server syncs.`}
-              />
-              <div className="mt-8">
-                <RateTrendChart points={provider.rateHistory} />
-              </div>
-            </Panel>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-            <Panel className="rounded-[34px] p-8">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ margin: "-10%" }}
+            className="vertical-slide-item"
+          >
+            <Panel className="rounded-[34px] p-8 max-w-5xl mx-auto w-full">
               <SectionTitle
                 eyebrow="Available Tokens"
                 title="Reserve the next live 15-minute block."
@@ -789,8 +791,35 @@ function ProviderDetailContent({
                 <div className="mt-4 text-sm text-[var(--danger)]">{bookingError}</div>
               ) : null}
             </Panel>
+          </motion.div>
 
-            <Panel className="rounded-[34px] p-8">
+          <motion.div
+            initial={{ opacity: 0, x: -60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ margin: "-10%" }}
+            className="vertical-slide-item"
+          >
+            <Panel className="rounded-[34px] p-8 max-w-5xl mx-auto w-full">
+              <SectionTitle
+                eyebrow="Rate History"
+                title="How today's premium moved."
+                description={`Current focus is reading ${liveBiometrics.focusScore} with a ${liveBiometrics.focusLabel.toLowerCase()} posture between server syncs.`}
+              />
+              <div className="mt-8">
+                <RateTrendChart points={provider.rateHistory} />
+              </div>
+            </Panel>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            viewport={{ margin: "-10%" }}
+            className="vertical-slide-item"
+          >
+            <Panel className="rounded-[34px] p-8 max-w-5xl mx-auto w-full">
               <SectionTitle
                 eyebrow="Reviews"
                 title="Recent trust signals."
@@ -807,12 +836,14 @@ function ProviderDetailContent({
                 )}
               </div>
             </Panel>
-          </div>
+          </motion.div>
         </>
       ) : (
-        <Panel className="rounded-[28px] p-6 text-sm text-[var(--foreground-soft)]">
-          Loading provider detail...
-        </Panel>
+        <div className="vertical-slide-item">
+          <Panel className="rounded-[28px] p-6 text-sm text-[var(--foreground-soft)] max-w-5xl mx-auto w-full">
+            Loading provider detail...
+          </Panel>
+        </div>
       )}
     </div>
   );
